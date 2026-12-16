@@ -125,28 +125,19 @@
     }
   }
 
-  /* fases da clínica */
-  var FASES = [
-    { t: 'Primeiro, a base.', p: 'Antes de anunciar mais, a conversa precisa virar avaliação. A gente começa pelo atendimento, pela agenda e pela indicação, que é onde a clínica nessa fase mais perde paciente.', f: ['Atendimento no WhatsApp', 'Agenda', 'Indicação'] },
-    { t: 'Hora de colocar tráfego pago na operação.', p: 'Com o atendimento redondo, o anúncio passa a dar retorno. Você aprende quais campanhas rodar, quanto investir e como ler o resultado sem depender de ninguém.', f: ['Campanhas certas', 'Investimento por mês', 'Leitura do resultado'] },
-    { t: 'Gestão e equipe entram no jogo.', p: 'Com mais pacientes, o que segura o crescimento são os números e as pessoas. Precificação revisada, metas semanais e uma recepção que vende sem você do lado.', f: ['Precificação', 'Metas semanais', 'Recepção que vende'] },
-    { t: 'Crescer sem depender só de você.', p: 'Novos procedimentos, mais agendas e processos que fazem a clínica rodar no mesmo padrão, esteja você na sala ou não.', f: ['Novos procedimentos', 'Mais agendas', 'Processos'] }
-  ];
+  /* fases da clínica: as quatro ficam empilhadas no mesmo lugar, então o cartão não muda de altura */
   var regua = d.querySelector('.regua');
   if (regua) {
-    var card = d.querySelector('.fase-card'), estreito = w.matchMedia('(max-width: 900px)'), atual = 0;
+    var camadas = [].slice.call(d.querySelectorAll('.fase-txt')), estreito = w.matchMedia('(max-width: 900px)'), atual = 0;
     var degraus = [].slice.call(d.querySelectorAll('#degraus i'));
     var posicionar = function () {
       regua.style.setProperty('--fx', estreito.matches ? atual % 2 : atual);
       regua.style.setProperty('--fy', estreito.matches ? Math.floor(atual / 2) : 0);
-      degraus.forEach(function (g, i) { g.className = i < atual ? 'feito' : i === atual ? 'agora' : ''; });
     };
     regua.addEventListener('change', function (e) {
       atual = +e.target.value; posicionar();
-      d.getElementById('faseT').textContent = FASES[atual].t;
-      d.getElementById('faseP').textContent = FASES[atual].p;
-      d.getElementById('faseF').innerHTML = FASES[atual].f.map(function (x) { return '<li>' + x + '</li>'; }).join('');
-      card.classList.remove('troca-anim'); void card.offsetWidth; card.classList.add('troca-anim');
+      camadas.forEach(function (c, i) { c.classList.toggle('on', i === atual); });
+      degraus.forEach(function (g, i) { g.className = i < atual ? 'feito' : i === atual ? 'agora' : ''; });
     });
     if (estreito.addEventListener) estreito.addEventListener('change', posicionar);
     posicionar();

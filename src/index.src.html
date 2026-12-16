@@ -145,14 +145,34 @@
         <label><input type="radio" name="fase" value="2"><span>R$ 60 a 100 mil</span></label>
         <label><input type="radio" name="fase" value="3"><span>Acima de R$ 100 mil</span></label>
       </div>
-      <div class="fase-corpo" id="faseCorpo" aria-live="polite">
-        <div class="fase-txt">
-          <h3 id="faseT">Primeiro, a base.</h3>
-          <p id="faseP">Antes de anunciar mais, a conversa precisa virar avaliação. A gente começa pelo atendimento, pela agenda e pela indicação, que é onde a clínica nessa fase mais perde paciente.</p>
-          <ul class="fase-foco" id="faseF"><li>Atendimento no WhatsApp</li><li>Agenda</li><li>Indicação</li></ul>
-          <a class="bt bt-claro" data-contato href="#contato">Quero começar por aqui<span class="seta" aria-hidden="true"></span></a>
+      <div class="fase-corpo" id="faseCorpo">
+        <div class="fase-pilha" aria-live="polite">
+          <div class="fase-txt on" data-fase="0">
+            <h3>Primeiro, a base.</h3>
+            <p>Antes de anunciar mais, a conversa precisa virar avaliação. A gente começa pelo atendimento, pela agenda e pela indicação, que é onde a clínica nessa fase mais perde paciente.</p>
+            <ul class="fase-foco"><li>Atendimento no WhatsApp</li><li>Agenda</li><li>Indicação</li></ul>
+            <a class="bt bt-claro" data-contato href="#contato">Quero começar por aqui<span class="seta" aria-hidden="true"></span></a>
+          </div>
+          <div class="fase-txt" data-fase="1">
+            <h3>Hora de colocar tráfego pago na operação.</h3>
+            <p>Com o atendimento redondo, o anúncio passa a dar retorno. Você aprende quais campanhas rodar, quanto investir e como ler o resultado sem depender de ninguém.</p>
+            <ul class="fase-foco"><li>Campanhas certas</li><li>Investimento por mês</li><li>Leitura do resultado</li></ul>
+            <a class="bt bt-claro" data-contato href="#contato">Quero começar por aqui<span class="seta" aria-hidden="true"></span></a>
+          </div>
+          <div class="fase-txt" data-fase="2">
+            <h3>Gestão e equipe entram no jogo.</h3>
+            <p>Com mais pacientes, o que segura o crescimento são os números e as pessoas. Precificação revisada, metas semanais e uma recepção que vende sem você do lado.</p>
+            <ul class="fase-foco"><li>Precificação</li><li>Metas semanais</li><li>Recepção que vende</li></ul>
+            <a class="bt bt-claro" data-contato href="#contato">Quero começar por aqui<span class="seta" aria-hidden="true"></span></a>
+          </div>
+          <div class="fase-txt" data-fase="3">
+            <h3>Crescer sem depender só de você.</h3>
+            <p>Novos procedimentos, mais agendas e processos que fazem a clínica rodar no mesmo padrão, esteja você na sala ou não.</p>
+            <ul class="fase-foco"><li>Novos procedimentos</li><li>Mais agendas</li><li>Processos</li></ul>
+            <a class="bt bt-claro" data-contato href="#contato">Quero começar por aqui<span class="seta" aria-hidden="true"></span></a>
+          </div>
         </div>
-        <div class="degraus" id="degraus" aria-hidden="true" style="--f:0"><i></i><i></i><i></i><i></i></div>
+        <div class="degraus" id="degraus" aria-hidden="true"><i class="agora"></i><i></i><i></i><i></i></div>
       </div>
     </div>
   </div>
@@ -208,7 +228,7 @@
   </div>
   <div class="wrap sobre-in">
     <div class="sobre-txt rv">
-      <h2>Antes de ensinar, <br><strong>a P1 fez.</strong></h2>
+      <h2 class="linha">Antes de ensinar, <strong>a P1 fez.</strong></h2>
       <p>A P1 nasceu como agência de clínicas de harmonização. Rodou anúncios, acompanhou atendimento e viu de perto o que separa a clínica que cresce todo mês da que vive de mês bom e mês ruim.</p>
       <p>A assessoria é o passo seguinte: passar para você o que funciona, para o resultado ser seu e ficar na sua clínica.</p>
     </div>
