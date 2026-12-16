@@ -106,7 +106,8 @@
     function seguir() { if (foi) return; foi = true; w.location.href = OBRIGADO; }
     if (!ENVIO) { seguir(); return; }
     setTimeout(seguir, 4000);
-    fetch(ENVIO, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dados), keepalive: true })
+    /* envio como formulário comum: qualquer webhook (CRM, Make, Zapier, n8n) entende, sem bloqueio do navegador */
+    fetch(ENVIO, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(dados), keepalive: true })
       .then(seguir, seguir);
   });
 })(window, document);
