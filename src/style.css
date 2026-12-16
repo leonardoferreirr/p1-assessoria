@@ -121,11 +121,11 @@ a{color:inherit}
 .troca-cab{padding-bottom:18px;font-size:.95rem;font-weight:500;color:var(--cinza)}
 .troca-cab span+span{color:var(--verde-escuro)}
 .troca{align-items:center;padding:30px 0;border-top:1px solid rgba(20,26,16,.13);font-size:clamp(1.12rem,1.7vw,1.5rem);font-weight:300;letter-spacing:-.02em;line-height:1.32}
-.de{color:#858b80}
+.de{color:#676d62}
 .de span{background:linear-gradient(currentColor,currentColor) 0 60%/0 1.5px no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size 1.2s var(--e)}
 .troca.on .de span{background-size:100% 1.5px}
 .por{color:var(--tinta);font-weight:400;transition:color .9s ease .25s,transform 1.1s var(--e) .25s}
-.js .troca:not(.on) .por{color:rgba(20,26,16,.28);transform:translateX(-14px)}
+.js .troca:not(.on) .por{color:var(--cinza);transform:translateX(-14px)}
 
 /* método */
 .mapa{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(40px,5vw,72px);align-items:center}
@@ -238,7 +238,7 @@ a{color:inherit}
 .rodape nav{display:flex;gap:28px}
 .rodape nav a{color:#fff;text-decoration:none}
 .rodape nav a:hover{color:var(--verde-claro)}
-.rodape small{grid-column:1/-1;padding-top:24px;border-top:1px solid rgba(255,255,255,.08);color:rgba(255,255,255,.4);font-size:.82rem}
+.rodape small{grid-column:1/-1;padding-top:24px;border-top:1px solid rgba(255,255,255,.08);color:rgba(255,255,255,.58);font-size:.82rem}
 
 /* celular */
 @media (max-width:900px){
