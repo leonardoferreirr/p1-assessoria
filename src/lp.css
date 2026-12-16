@@ -8,7 +8,7 @@
 .lp-hero-fundo img{object-fit:cover;object-position:50% 40%}
 .lp-hero-fundo::after{content:'';position:absolute;inset:0;background:radial-gradient(60% 70% at 78% 52%,rgba(50,173,54,.26),rgba(50,173,54,0) 70%),linear-gradient(90deg,rgba(14,20,7,.96) 0,rgba(14,20,7,.86) 42%,rgba(14,20,7,.62) 100%),linear-gradient(0deg,rgba(14,20,7,.92),rgba(14,20,7,0) 38%)}
 .lp-hero-grade{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(360px,440px);gap:clamp(40px,7vw,120px);align-items:center}
-.lp-hero h1{max-width:15em;font-size:clamp(2rem,2.95vw,2.95rem);line-height:1.12}
+.lp-hero h1{max-width:none;font-size:clamp(1.9rem,2.4vw,2.45rem);line-height:1.16}
 .lp-hero h1 strong{color:var(--verde-claro);font-weight:400}
 .lp-hero .lead{margin:28px 0 0}
 .js .lp-hero-txt>*,.js .form-card{animation:sobe 1.3s var(--e) backwards}
@@ -49,8 +49,14 @@
 
 /* o que muda */
 .muda{list-style:none;margin:0 auto;padding:0;max-width:1080px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.muda-sec{background:var(--creme)}
+.muda-fundo{position:absolute;inset:0;z-index:-1}
+.muda-fundo picture,.muda-fundo img{display:block;width:100%;height:100%}
+.muda-fundo img{object-fit:cover;object-position:20% 62%}
+.muda-fundo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(244,239,231,.97) 0,rgba(244,239,231,.86) 20%,rgba(244,239,231,.3) 48%,rgba(244,239,231,0) 66%)}
 .muda li{display:flex;flex-direction:column;justify-content:space-between;gap:40px;min-height:190px;padding:24px 26px 26px;border-radius:26px;font-size:1.14rem;line-height:1.35;letter-spacing:-.01em}
-.muda .ic{background:rgba(91,209,95,.16);color:var(--verde-claro)}
+.muda .vidro-claro{background:linear-gradient(135deg,rgba(255,252,247,.7),rgba(255,252,247,.42));border-color:rgba(255,255,255,.75)}
+.muda .ic{background:rgba(50,173,54,.15);color:#1f7a22}
 
 /* como funciona */
 .etapas{list-style:none;margin:0 auto;padding:0;max-width:1080px;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.8vw,22px)}
@@ -66,13 +72,18 @@
 .ok h1 strong{color:var(--verde-claro);font-weight:400}
 .ok p{max-width:520px;margin:22px auto 36px;color:rgba(255,255,255,.76);font-size:1.08rem}
 
+@media (pointer:coarse){
+  .muda .vidro-claro{background:linear-gradient(135deg,rgba(255,252,247,.93),rgba(255,252,247,.82))}
+}
+
 @media (max-width:900px){
+  .muda-fundo img{object-position:14% 50%}
   .lp-hero{display:block;min-height:0;padding:calc(var(--topo) + 34px) 0 40px}
   .lp-hero-fundo img{object-position:60% 50%}
   .lp-hero-fundo::after{background:radial-gradient(90% 50% at 50% 75%,rgba(50,173,54,.24),rgba(50,173,54,0) 70%),linear-gradient(180deg,rgba(14,20,7,.8) 0,rgba(14,20,7,.88) 40%,rgba(14,20,7,.96) 100%)}
   .lp-hero-grade{grid-template-columns:1fr;gap:30px}
   .lp-hero-txt{text-align:center}
-  .lp-hero h1{margin:0 auto;font-size:clamp(1.75rem,7.2vw,2.5rem)}
+  .lp-hero h1{margin:0 auto;font-size:clamp(1.55rem,6.4vw,2.2rem)}
   .lp-hero .lead{margin:18px auto 0;font-size:1rem}
   .form-card{padding:24px 18px 22px;border-radius:26px}
   .form-card h2{text-align:center;font-size:1.32rem;margin-bottom:18px}
