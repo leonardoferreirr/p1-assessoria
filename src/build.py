@@ -9,10 +9,13 @@ S = os.path.join(R, 'src')
 ler = lambda p: open(p, encoding='utf-8').read()
 
 html = ler(os.path.join(S, 'index.src.html'))
-css = ler(os.path.join(S, 'style.css'))
-css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
-css = re.sub(r'\s*\n\s*', '', css)
-css = re.sub(r'\s*([{};,])\s*', r'\1', css).replace(';}', '}')
+def mini(c):
+    c = re.sub(r'/\*.*?\*/', '', c, flags=re.S)
+    c = re.sub(r'\s*\n\s*', '', c)
+    c = re.sub(r'\s*([{};,])\s*', r'\1', c).replace(';}', '}')
+    return c.replace('url(assets/', 'url(/assets/')
+base_css = ler(os.path.join(S, 'style.css'))
+css = mini(base_css)
 
 logo = ler(os.path.join(R, 'assets/logo/logo-h.svg')).replace('<svg ', '<svg aria-hidden="true" focusable="false" ', 1)
 logo = logo.replace(' role="img" aria-label="P1 Assessoria"', '')
@@ -39,3 +42,16 @@ shutil.copy(os.path.join(S, 'main.js'), os.path.join(R, 'assets/main.js'))
 fav = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="405 480 1350 1200"><path fill="#32AD36" fill-rule="evenodd" d="{marca_d}"/></svg>'
 open(os.path.join(R, 'assets/logo/favicon.svg'), 'w').write(fav)
 print('index.html', len(html.encode()), 'bytes; css', len(css))
+
+# landing /lp e página de obrigado
+css_lp = mini(base_css + '\n' + ler(os.path.join(S, 'lp.css')))
+for src, out in (('lp.src.html', 'lp/index.html'), ('obrigado.src.html', 'lp/obrigado/index.html')):
+    h = ler(os.path.join(S, src)).replace('/*CSS*/', css_lp)
+    if '<use href="#mk"/>' in marca and '<!--MARCA-->' in h:
+        h = h.replace('<body class="lp">', '<body class="lp">' + simbolo, 1)
+    h = h.replace('<!--LOGO-->', logo).replace('<!--MARCA-->', marca)
+    assert '<!--' not in h.replace('<!-- ', ''), 'placeholder sobrando em ' + src
+    os.makedirs(os.path.dirname(os.path.join(R, out)), exist_ok=True)
+    open(os.path.join(R, out), 'w', encoding='utf-8').write(h)
+    print(out, len(h.encode()), 'bytes')
+shutil.copy(os.path.join(S, 'lp.js'), os.path.join(R, 'assets/lp.js'))
