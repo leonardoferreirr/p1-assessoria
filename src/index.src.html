@@ -82,11 +82,11 @@
 </div>
 
 <!-- A VIRADA -->
-<section class="sec claro virada" id="virada">
+<section class="sec claro painel virada" id="virada">
   <div class="wrap">
-    <div class="cab rv">
+    <div class="cab centro rv">
       <h2>Agência faz por você. Quando sai, <strong>leva o resultado junto.</strong></h2>
-      <p class="sub">Na assessoria é o contrário: você aprende a fazer, e o que você aprende fica na clínica.</p>
+      <p class="sub linha">Na assessoria é o contrário: você aprende a fazer, e o que você aprende fica na clínica.</p>
     </div>
     <div class="trocas" role="table" aria-label="O que muda com a assessoria">
       <div class="troca-cab" role="row"><span role="columnheader">Troque isso</span><span role="columnheader">Por isso</span></div>
@@ -102,98 +102,95 @@
 <!-- MÉTODO -->
 <section class="sec escuro metodo" id="metodo">
   <div class="wrap">
-    <div class="cab rv">
+    <div class="cab centro rv">
       <h2>Antes de aplicar, você marca o rosto. Antes de crescer, <strong>a gente marca a clínica.</strong></h2>
-      <p class="sub">São cinco frentes que conversam entre si. Arraste os pontos e toque em cada um para ver o que você aprende.</p>
+      <p class="sub">São cinco frentes girando em volta da sua clínica. Quando uma melhora, puxa as outras junto.</p>
     </div>
-    <div class="mapa">
-      <div class="palco" id="palco">
-        <svg class="fios" id="fios" aria-hidden="true"></svg>
-        <div class="poeira" id="poeira" aria-hidden="true"></div>
-        <div class="no centro" data-no="centro" style="--x:50;--y:52" aria-hidden="true">
-          <span class="bolha"><!--MARCA--></span>
-          <span class="rot">Sua clínica</span>
-        </div>
-        <button class="no" type="button" data-no="comercial" style="--x:14;--y:38" aria-pressed="true"><span class="pt"></span><span class="rot">Comercial</span></button>
-        <button class="no" type="button" data-no="anuncios" style="--x:50;--y:10" aria-pressed="false"><span class="pt"></span><span class="rot">Anúncios</span></button>
-        <button class="no" type="button" data-no="gestao" style="--x:80;--y:86" aria-pressed="false"><span class="pt"></span><span class="rot">Gestão</span></button>
-        <button class="no" type="button" data-no="sistemas" style="--x:86;--y:38" aria-pressed="false"><span class="pt"></span><span class="rot">Sistemas</span></button>
-        <button class="no" type="button" data-no="equipe" style="--x:20;--y:86" aria-pressed="false"><span class="pt"></span><span class="rot">Equipe</span></button>
-      </div>
-      <div class="painel" id="painel" aria-live="polite">
-        <span class="pn" id="pn">01 de 05</span>
-        <h3 id="pt">Comercial</h3>
-        <p id="pp">Do primeiro oi no WhatsApp à avaliação marcada e ao procedimento fechado.</p>
-        <ul id="pl">
-          <li>Roteiro de atendimento para a recepção</li>
-          <li>Como apresentar valor sem baixar o preço</li>
-          <li>Como recuperar a paciente que sumiu</li>
-        </ul>
-      </div>
+    <div class="orbita rv" id="orbita" aria-hidden="true">
+      <svg class="orb-aneis" viewBox="0 0 1000 560" preserveAspectRatio="none"><ellipse cx="500" cy="280" rx="440" ry="200"/><ellipse class="fino" cx="500" cy="280" rx="330" ry="140"/><ellipse class="fino" cx="500" cy="280" rx="490" ry="250"/></svg>
+      <div class="orb-brilho"></div>
+      <picture class="orb-clinica">
+        <source srcset="assets/img/clinica.avif" type="image/avif">
+        <img src="assets/img/clinica.png" width="720" height="720" alt="" loading="lazy" decoding="async">
+      </picture>
+      <span class="orb-chip" data-f="comercial"><!--MARCA-->Comercial</span>
+      <span class="orb-chip" data-f="anuncios"><!--MARCA-->Anúncios</span>
+      <span class="orb-chip" data-f="sistemas"><!--MARCA-->Sistemas</span>
+      <span class="orb-chip" data-f="gestao"><!--MARCA-->Gestão</span>
+      <span class="orb-chip" data-f="equipe"><!--MARCA-->Equipe</span>
     </div>
+    <ol class="roteiro">
+      <li class="rv" data-f="comercial"><span class="ro-pt"><!--MARCA--></span><h3>Comercial</h3><ul><li>Roteiro de atendimento</li><li>Apresentar valor sem baixar o preço</li><li>Recuperar a paciente que sumiu</li></ul></li>
+      <li class="rv" data-f="anuncios"><span class="ro-pt"><!--MARCA--></span><h3>Anúncios</h3><ul><li>Quais campanhas rodar e quando</li><li>Quanto investir por mês</li><li>Anunciar sem bloquear a conta</li></ul></li>
+      <li class="rv" data-f="sistemas"><span class="ro-pt"><!--MARCA--></span><h3>Sistemas</h3><ul><li>Agenda e confirmações sem furo</li><li>CRM simples para cada paciente</li><li>Rotina de retorno e manutenção</li></ul></li>
+      <li class="rv" data-f="gestao"><span class="ro-pt"><!--MARCA--></span><h3>Gestão</h3><ul><li>Lucro por procedimento</li><li>Quanto custa cada paciente nova</li><li>Meta do mês revisada toda semana</li></ul></li>
+      <li class="rv" data-f="equipe"><span class="ro-pt"><!--MARCA--></span><h3>Equipe</h3><ul><li>Treinamento da secretária</li><li>Metas claras para cada pessoa</li><li>Acompanhar sem fazer por elas</li></ul></li>
+    </ol>
   </div>
 </section>
 
 <!-- FASES -->
-<section class="sec claro fases" id="fases">
+<section class="sec verde painel fases" id="fases">
+  <div class="fases-fundo" aria-hidden="true"><span class="fb1"></span><span class="fb2"></span></div>
   <div class="wrap">
-    <div class="cab rv">
-      <h2>Cada fase da clínica pede <strong>um passo diferente.</strong></h2>
-      <p class="sub">Escolha quanto a sua clínica fatura por mês hoje e veja por onde a gente começaria.</p>
+    <div class="cab centro rv">
+      <h2>Cada fase da clínica pede <br><strong>um passo diferente.</strong></h2>
+      <p class="sub linha">Escolha quanto a sua clínica fatura por mês hoje e veja por onde a gente começaria.</p>
     </div>
-    <div class="regua rv" role="radiogroup" aria-label="Faturamento mensal da clínica">
-      <span class="regua-ind" aria-hidden="true"></span>
-      <label><input type="radio" name="fase" value="0" checked><span>Até R$ 30 mil</span></label>
-      <label><input type="radio" name="fase" value="1"><span>R$ 30 a 60 mil</span></label>
-      <label><input type="radio" name="fase" value="2"><span>R$ 60 a 100 mil</span></label>
-      <label><input type="radio" name="fase" value="3"><span>Acima de R$ 100 mil</span></label>
-    </div>
-    <div class="fase-card rv" id="faseCard" aria-live="polite">
-      <div class="fase-num" id="faseNum" aria-hidden="true">1</div>
-      <div>
-        <h3 id="faseT">Primeiro, a base.</h3>
-        <p id="faseP">Antes de anunciar mais, a conversa precisa virar avaliação. A gente começa pelo atendimento, pela agenda e pela indicação, que é onde a clínica nessa fase mais perde paciente.</p>
-        <a class="bt bt-p" data-contato href="#contato">Quero começar por aqui<span class="seta" aria-hidden="true"></span></a>
+    <div class="vidro fase-card rv">
+      <div class="regua" role="radiogroup" aria-label="Faturamento mensal da clínica">
+        <span class="regua-ind" aria-hidden="true"></span>
+        <label><input type="radio" name="fase" value="0" checked><span>Até R$ 30 mil</span></label>
+        <label><input type="radio" name="fase" value="1"><span>R$ 30 a 60 mil</span></label>
+        <label><input type="radio" name="fase" value="2"><span>R$ 60 a 100 mil</span></label>
+        <label><input type="radio" name="fase" value="3"><span>Acima de R$ 100 mil</span></label>
+      </div>
+      <div class="fase-corpo" id="faseCorpo" aria-live="polite">
+        <div class="fase-txt">
+          <h3 id="faseT">Primeiro, a base.</h3>
+          <p id="faseP">Antes de anunciar mais, a conversa precisa virar avaliação. A gente começa pelo atendimento, pela agenda e pela indicação, que é onde a clínica nessa fase mais perde paciente.</p>
+          <ul class="fase-foco" id="faseF"><li>Atendimento no WhatsApp</li><li>Agenda</li><li>Indicação</li></ul>
+          <a class="bt bt-claro" data-contato href="#contato">Quero começar por aqui<span class="seta" aria-hidden="true"></span></a>
+        </div>
+        <div class="degraus" id="degraus" aria-hidden="true" style="--f:0"><i></i><i></i><i></i><i></i></div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- COMO FUNCIONA -->
-<section class="sec creme como" id="como">
-  <div class="wrap como-grade">
-    <div class="como-fixo">
-      <div class="rv">
-        <h2>Do diagnóstico à rotina, <strong>com a gente do lado.</strong></h2>
-        <p class="sub">Você não recebe um curso para assistir sozinha. A P1 ensina, acompanha e ajusta junto, até o método virar o jeito da sua clínica trabalhar.</p>
-      </div>
-      <figure class="foto como-foto rv">
-        <picture>
-          <source srcset="assets/img/mentoria.avif" type="image/avif">
-          <img src="assets/img/mentoria.jpg" width="1404" height="936" alt="Consultora da P1 explica um plano no caderno para a dona da clínica, sentadas lado a lado" loading="lazy" decoding="async">
-        </picture>
-      </figure>
+<section class="painel foto-sec como" id="como">
+  <div class="como-fundo" aria-hidden="true">
+    <picture>
+      <source srcset="assets/img/mentoria-larga.avif" type="image/avif">
+      <img src="assets/img/mentoria-larga.jpg" width="1536" height="1024" alt="" loading="lazy" decoding="async">
+    </picture>
+  </div>
+  <div class="wrap como-in">
+    <div class="cab centro rv">
+      <h2>Do diagnóstico à rotina, <strong>com a gente do lado.</strong></h2>
+      <p class="sub">Você não recebe um curso para assistir sozinha. A P1 ensina, acompanha e ajusta junto, até o método virar o jeito da sua clínica trabalhar.</p>
     </div>
     <ol class="passos">
-      <li class="passo" style="--i:0"><span class="n">01</span><h3>Diagnóstico</h3><p>A gente olha a clínica inteira: números, atendimento, anúncios e agenda. Você descobre onde está perdendo paciente e dinheiro.</p></li>
-      <li class="passo" style="--i:1"><span class="n">02</span><h3>Plano</h3><p>Você sai com o que fazer primeiro, em ordem, pensado para a fase da sua clínica. Nada de lista genérica.</p></li>
-      <li class="passo" style="--i:2"><span class="n">03</span><h3>Implementação junto</h3><p>A gente ensina cada passo e acompanha você colocando em prática, ajustando o que precisar no caminho.</p></li>
-      <li class="passo" style="--i:3"><span class="n">04</span><h3>Acompanhamento</h3><p>Revisão dos números, ajuste de rota e o próximo passo, até o método virar rotina da clínica.</p></li>
+      <li class="passo vidro" style="--i:0"><span class="n">01</span><h3>Diagnóstico</h3><p>A gente olha a clínica inteira: números, atendimento, anúncios e agenda. Você descobre onde está perdendo paciente e dinheiro.</p></li>
+      <li class="passo vidro" style="--i:1"><span class="n">02</span><h3>Plano</h3><p>Você sai com o que fazer primeiro, em ordem, pensado para a fase da sua clínica. Nada de lista genérica.</p></li>
+      <li class="passo vidro" style="--i:2"><span class="n">03</span><h3>Implementação junto</h3><p>A gente ensina cada passo e acompanha você colocando em prática, ajustando o que precisar no caminho.</p></li>
+      <li class="passo vidro" style="--i:3"><span class="n">04</span><h3>Acompanhamento</h3><p>Revisão dos números, ajuste de rota e o próximo passo, até o método virar rotina da clínica.</p></li>
     </ol>
   </div>
 </section>
 
 <!-- PARA QUEM É -->
-<section class="sec claro quem" id="para-quem">
-  <div class="wrap quem-grade">
-    <figure class="foto quem-foto rv">
-      <picture>
-        <source srcset="assets/img/marcacao.avif" type="image/avif">
-        <img src="assets/img/marcacao.jpg" width="1404" height="936" alt="Profissional de luva marca pontos brancos no rosto da paciente antes do procedimento de harmonização" loading="lazy" decoding="async">
-      </picture>
-    </figure>
-    <div class="quem-txt rv">
-      <h2>Feita para quem já é <strong>boa no que faz.</strong></h2>
+<section class="painel foto-sec quem" id="para-quem">
+  <div class="quem-fundo">
+    <picture>
+      <source srcset="assets/img/marcacao.avif" type="image/avif">
+      <img src="assets/img/marcacao.jpg" width="1404" height="936" alt="Profissional de luva marca pontos brancos no rosto da paciente antes do procedimento de harmonização" loading="lazy" decoding="async">
+    </picture>
+  </div>
+  <div class="wrap quem-in">
+    <div class="vidro vidro-claro quem-card rv">
+      <h2>Feita para quem já é <br><strong>boa no que faz.</strong></h2>
       <p>É para a dona de clínica de harmonização que tem procedimento bom e paciente satisfeita, mas sente que o crescimento ainda depende de indicação, de sorte ou de um mês bom.</p>
       <p>Não é para quem quer terceirizar tudo e nunca mais olhar. Na assessoria você aprende a fazer, e o que aprende continua com você.</p>
       <a class="bt bt-p" data-contato href="#contato">Quero conversar com a P1<span class="seta" aria-hidden="true"></span></a>
@@ -202,37 +199,27 @@
 </section>
 
 <!-- A P1 -->
-<section class="sec preto sobre" id="p1">
-  <div class="wrap sobre-grade">
+<section class="painel foto-sec sobre" id="p1">
+  <div class="sobre-fundo" aria-hidden="true">
+    <picture>
+      <source srcset="assets/img/sala.avif" type="image/avif">
+      <img src="assets/img/sala.jpg" width="1404" height="936" alt="" loading="lazy" decoding="async">
+    </picture>
+  </div>
+  <div class="wrap sobre-in">
     <div class="sobre-txt rv">
-      <h2>Antes de ensinar, <strong>a P1 fez.</strong></h2>
+      <h2>Antes de ensinar, <br><strong>a P1 fez.</strong></h2>
       <p>A P1 nasceu como agência de clínicas de harmonização. Rodou anúncios, acompanhou atendimento e viu de perto o que separa a clínica que cresce todo mês da que vive de mês bom e mês ruim.</p>
       <p>A assessoria é o passo seguinte: passar para você o que funciona, para o resultado ser seu e ficar na sua clínica.</p>
-    </div>
-    <div class="sobre-bolha rv" aria-hidden="true">
-      <div class="bolha-foto">
-        <picture>
-          <source srcset="assets/img/sala.avif" type="image/avif">
-          <img src="assets/img/sala.jpg" width="1404" height="936" alt="" loading="lazy" decoding="async">
-        </picture>
-      </div>
     </div>
   </div>
 </section>
 
 <!-- DÚVIDAS -->
-<section class="sec creme duvidas" id="duvidas">
-  <div class="wrap duvidas-grade">
-    <div class="duvidas-cab">
-      <h2 class="rv">Dúvidas que <strong>sempre aparecem.</strong></h2>
-      <figure class="foto duvidas-foto rv">
-        <picture>
-          <source srcset="assets/img/celular.avif" type="image/avif">
-          <img src="assets/img/celular.jpg" width="600" height="900" alt="Recepcionista responde paciente pelo WhatsApp no balcão da clínica" loading="lazy" decoding="async">
-        </picture>
-      </figure>
-    </div>
-    <div class="sanfona">
+<section class="sec claro painel duvidas" id="duvidas">
+  <div class="wrap">
+    <h2 class="centro linha rv">Dúvidas que <strong>sempre aparecem.</strong></h2>
+    <div class="sanfona rv">
       <details><summary>A P1 vai rodar os meus anúncios?</summary><p>Não. A gente te ensina a montar, rodar e ler as campanhas, e acompanha de perto. Se você preferir, ensina alguém da sua equipe a fazer.</p></details>
       <details><summary>Preciso entender de anúncio ou de vendas para começar?</summary><p>Não. A gente começa do ponto em que a sua clínica está e explica cada coisa com calma, no seu ritmo.</p></details>
       <details><summary>Minha clínica é pequena. Serve para mim?</summary><p>Serve. Cada fase pede um passo diferente, e o plano é montado para o momento da sua clínica, não para a clínica dos outros.</p></details>
@@ -244,11 +231,11 @@
 </section>
 
 <!-- CONTATO -->
-<section class="final" id="contato">
+<section class="painel final" id="contato">
   <div class="final-marca" aria-hidden="true"><!--MARCA--></div>
   <div class="wrap final-in rv">
-    <h2>Sua clínica já tem o mais difícil: o seu trabalho. <strong>Falta o método.</strong></h2>
-    <p>Chama a P1 e conta o momento da sua clínica. A gente te mostra por onde começar.</p>
+    <h2>Sua clínica já tem o mais difícil: o seu trabalho. <br><strong>Falta o método.</strong></h2>
+    <p class="linha">Chama a P1 e conta o momento da sua clínica. A gente te mostra por onde começar.</p>
     <a class="bt bt-preto" data-contato href="#contato">Quero conversar com a P1<span class="seta" aria-hidden="true"></span></a>
   </div>
 </section>

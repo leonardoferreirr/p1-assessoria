@@ -22,18 +22,16 @@ def svg():
     # terços e régua (finos, entram por opacidade)
     for i, y in enumerate((312, 505, 716)):
         o.append(f'<path class="g" d="M868 {y} H1372" style="--t:{0.2 + i*0.15}s"/>')
-    o.append('<path class="g" d="M1392 312 V716 M1384 312 H1400 M1386 505 H1398 M1384 716 H1400" style="--t:.6s"/>')
     o.append('<path class="g e" d="M950 410 L1014 740" style="--t:.9s"/>')
     # linhas desenhadas
     o.append(f'<path class="l" pathLength="1" d="{poly(JAW)}" style="--t:{t(996)}s"/>')
     o.append(f'<path class="l z" pathLength="1" d="{poly(ZYG)}" style="--t:{t(1100)}s"/>')
-    for (x1,y1),(x2,y2) in (((1108,566),(1236,472)), ((1150,700),(1270,582)), ((1181,312),(1222,266))):
-        o.append(f'<path class="l v" pathLength="1" d="M{x1} {y1} L{x2} {y2}" style="--t:{t(x1)+0.5}s"/>')
-        # ponta da seta
-        import math
-        a = math.atan2(y2-y1, x2-x1); s = 11
-        p1 = (x2 - s*math.cos(a-0.5), y2 - s*math.sin(a-0.5)); p2 = (x2 - s*math.cos(a+0.5), y2 - s*math.sin(a+0.5))
-        o.append(f'<path class="ponta" d="M{p1[0]:.1f} {p1[1]:.1f} L{x2} {y2} L{p2[0]:.1f} {p2[1]:.1f}" style="--t:{t(x1)+1.2}s"/>')
+    # nomes das marcações, do lado de fora do rosto, como a profissional anota antes de aplicar
+    for y, txt, ty in ((300, 'Terços faciais', 0.9), (352, 'Linha zigomática', t(1318) + 0.45), (606, 'Contorno mandibular', t(1306) + 0.45)):
+        o.append(f'<text class="nome" x="1360" y="{y}" style="--t:{ty}s">{txt}</text>')
+    o.append(f'<path class="g guia" d="M1372 312 H1400" style="--t:.9s"/>')
+    o.append(f'<path class="g guia" d="M1322 452 L1356 358" style="--t:{t(1318)+0.35}s"/>')
+    o.append(f'<path class="g guia" d="M1310 588 L1324 601 H1356" style="--t:{t(1306)+0.35}s"/>')
     # pontos
     todos = JAW + ZYG + LIPS + NASO + MARI + BROW + NOSE
     for x, y in todos:

@@ -17,8 +17,9 @@ css = re.sub(r'\s*([{};,])\s*', r'\1', css).replace(';}', '}')
 logo = ler(os.path.join(R, 'assets/logo/logo-h.svg')).replace('<svg ', '<svg aria-hidden="true" focusable="false" ', 1)
 logo = logo.replace(' role="img" aria-label="P1 Assessoria"', '')
 marca_d = re.search(r' d="([^"]+)"', ler(os.path.join(R, 'assets/logo/marca.svg'))).group(1)
-marca = f'<svg viewBox="405 480 1350 1200" aria-hidden="true" focusable="false"><path d="{marca_d}" fill-rule="evenodd"/></svg>'
-icone = f'<svg viewBox="405 480 1350 1200" aria-hidden="true"><path d="{marca_d}"/></svg>'
+simbolo = f'<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mk" viewBox="405 480 1350 1200"><path d="{marca_d}" fill-rule="evenodd"/></symbol></svg>'
+marca = '<svg viewBox="0 0 1350 1200" aria-hidden="true" focusable="false"><use href="#mk"/></svg>'
+icone = marca
 
 itens = ['Comercial', 'Anúncios', 'Gestão', 'Sistemas', 'Equipe', 'Processos', 'Atendimento no WhatsApp', 'Precificação', 'Agenda cheia']
 faixa = ''.join(f'<span>{t}{icone}</span>' for t in itens) * 2
@@ -27,6 +28,7 @@ svg_marcas, pontos = marcas.svg()
 poeira = ';'.join(f'{x},{y}' for x, y in pontos)
 
 html = html.replace('/*CSS*/', css)
+html = html.replace('<body>', '<body>' + simbolo, 1)
 html = html.replace('<!--LOGO-->', logo).replace('<!--MARCA-->', marca)
 html = html.replace('<!--FAIXA-->', faixa).replace('<!--MARCAS-->', svg_marcas)
 html = html.replace('id="poeira" aria-hidden="true"', f'id="poeira" data-p="{poeira}" aria-hidden="true"')
