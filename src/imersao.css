@@ -102,7 +102,28 @@
 }
 
 @media (max-width:900px){
-  .im .hero h1{font-size:clamp(1.72rem,7vw,2.5rem)}
+  /* celular: textos alinhados à esquerda e justificados; os títulos das seções seguem centralizados */
+  .im .hero-txt{text-align:left}
+  .im .hero h1{margin:0;font-size:6.6vw;text-align:justify;text-align-last:left}
+  .im .hero h1 strong{white-space:normal}
+  .im .hero .lead{margin-left:0;text-align:justify}
+  .im .cab h2,.im .duvidas h2,.im .final h2{text-wrap:balance}
+  .im .cab .sub{text-align:justify;text-align-last:left}
+  .im .troca{gap:6px;padding:22px 0;text-align:left}
+  .im .troca .de,.im .troca .por{position:relative;padding-left:22px}
+  .im .troca .de::before,.im .troca .por::before{content:'';position:absolute;left:1px;top:.6em;width:8px;height:8px;border-radius:50%}
+  .im .troca .de::before{background:#b4b8af}
+  .im .troca .por::before{background:var(--verde)}
+  .im .ag-nota{color:#fff;text-align:left;text-shadow:0 1px 14px rgba(0,0,0,.45)}
+  .im .ag-nota a{color:var(--verde-claro)}
+  .im .mes-txt p{text-align:justify;text-align-last:left}
+  .im .hero .lead,.im .cab .sub,.im .mes-txt p,.im .sanfona p,.im .final p{hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:7 3 3}
+  .im .quem2 h3{text-align:left}
+  .im .sanfona p{text-align:justify}
+  .im .final-in{text-align:left}
+  .im .final h2{text-align:center}
+  .im .final p{text-align:justify;text-align-last:left}
+  .im .rodape-in{justify-items:start;text-align:left}
   .agenda{grid-template-columns:1fr;gap:8px;padding:14px;border-radius:24px}
   .ag-col{grid-template-rows:none}
   .ag-leg{grid-template-columns:1fr;gap:10px;padding:6px 6px 12px}
@@ -124,7 +145,6 @@
   .im-meses .centro-bt .bt{width:100%;max-width:340px}
   .quem2{grid-template-columns:1fr;gap:12px}
   .q-sim,.q-nao{padding:28px 22px;border-radius:24px}
-  .quem2 h3{text-align:center}
   .im-quem .muda-fundo img{object-position:72% 60%}
   .barra-cta{position:fixed;left:0;right:0;bottom:0;z-index:40;display:block;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(14,20,7,.94);border-top:1px solid rgba(255,255,255,.1);transform:translateY(100%);visibility:hidden;transition:transform .45s var(--e),visibility 0s .45s}
   .barra-cta.on{transform:none;visibility:visible;transition:transform .45s var(--e)}
