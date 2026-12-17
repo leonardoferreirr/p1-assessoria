@@ -43,15 +43,26 @@ fav = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="405 480 1350 1200"><pat
 open(os.path.join(R, 'assets/logo/favicon.svg'), 'w').write(fav)
 print('index.html', len(html.encode()), 'bytes; css', len(css))
 
-# landing /lp e página de obrigado
+# landing /lp, imersão /imersao e páginas de obrigado
+PROGRAMA = 'Simetria'  # nome da imersão: trocar aqui troca em todas as páginas da /imersao
+
+def paginas(css_pag, pares, trocas=()):
+    for src, out in pares:
+        h = ler(os.path.join(S, src)).replace('/*CSS*/', css_pag)
+        for a, b in trocas:
+            h = h.replace(a, b)
+        if '<use href="#mk"/>' in marca and '<!--MARCA-->' in h:
+            h = re.sub(r'(<body class="lp[^"]*">)', lambda m: m.group(1) + simbolo, h, count=1)
+        h = h.replace('<!--LOGO-->', logo).replace('<!--MARCA-->', marca)
+        assert '<!--' not in h.replace('<!-- ', ''), 'placeholder sobrando em ' + src
+        assert '{{' not in h, 'variável sobrando em ' + src
+        os.makedirs(os.path.dirname(os.path.join(R, out)), exist_ok=True)
+        open(os.path.join(R, out), 'w', encoding='utf-8').write(h)
+        print(out, len(h.encode()), 'bytes')
+
 css_lp = mini(base_css + '\n' + ler(os.path.join(S, 'lp.css')))
-for src, out in (('lp.src.html', 'lp/index.html'), ('obrigado.src.html', 'lp/obrigado/index.html')):
-    h = ler(os.path.join(S, src)).replace('/*CSS*/', css_lp)
-    if '<use href="#mk"/>' in marca and '<!--MARCA-->' in h:
-        h = h.replace('<body class="lp">', '<body class="lp">' + simbolo, 1)
-    h = h.replace('<!--LOGO-->', logo).replace('<!--MARCA-->', marca)
-    assert '<!--' not in h.replace('<!-- ', ''), 'placeholder sobrando em ' + src
-    os.makedirs(os.path.dirname(os.path.join(R, out)), exist_ok=True)
-    open(os.path.join(R, out), 'w', encoding='utf-8').write(h)
-    print(out, len(h.encode()), 'bytes')
+paginas(css_lp, (('lp.src.html', 'lp/index.html'), ('obrigado.src.html', 'lp/obrigado/index.html')))
+css_im = mini(base_css + '\n' + ler(os.path.join(S, 'lp.css')) + '\n' + ler(os.path.join(S, 'imersao.css')))
+paginas(css_im, (('imersao.src.html', 'imersao/index.html'), ('imersao-obrigado.src.html', 'imersao/obrigado/index.html')),
+        (('{{PROGRAMA}}', PROGRAMA),))
 shutil.copy(os.path.join(S, 'lp.js'), os.path.join(R, 'assets/lp.js'))

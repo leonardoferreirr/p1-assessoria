@@ -37,9 +37,45 @@
     }, { threshold: 0.3 }).observe(d.querySelector('.roteiro'));
   }
 
+  /* troca (hoje x depois): risca o "hoje" quando a linha entra na tela */
+  var trocas = d.querySelectorAll('.troca');
+  if (trocas.length && temIO && !reduz) {
+    var ioT = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); ioT.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -22% 0px', threshold: 0.6 });
+    trocas.forEach(function (el) { ioT.observe(el); });
+  } else trocas.forEach(function (el) { el.classList.add('on'); });
+
+  /* os 6 meses: a linha verde desce com a página e acende cada mês que passou */
+  var meses = d.querySelector('.meses');
+  if (meses) {
+    var mesItens = [].slice.call(meses.children), rafM = 0, vendoM = !temIO;
+    var linha = function () {
+      rafM = 0;
+      var r = meses.getBoundingClientRect(), alvo = w.innerHeight * 0.62, ini = 62;
+      var p = Math.min(1, Math.max(0, (alvo - r.top - ini) / Math.max(1, r.height - ini * 2)));
+      meses.style.setProperty('--p', p.toFixed(4));
+      mesItens.forEach(function (li) { li.classList.toggle('on', li.getBoundingClientRect().top + ini <= alvo); });
+    };
+    var pedeLinha = function () { if (vendoM && !rafM) rafM = requestAnimationFrame(linha); };
+    if (temIO) new IntersectionObserver(function (es) { vendoM = es[0].isIntersecting; pedeLinha(); }).observe(meses);
+    w.addEventListener('scroll', pedeLinha, { passive: true });
+    w.addEventListener('resize', pedeLinha);
+    linha();
+  }
+
+  /* botão fixo (celular): aparece depois que o formulário do topo sai da tela, rolando para baixo */
+  var barra = d.getElementById('barraCta'), formTopo = d.getElementById('formulario');
+  if (barra && formTopo && temIO) {
+    new IntersectionObserver(function (es) {
+      barra.classList.toggle('on', !es[0].isIntersecting && es[0].boundingClientRect.top < 0);
+    }).observe(formTopo);
+  }
+
   /* formulário */
   var f = d.getElementById('formulario');
   if (!f) return;
+  if (f.getAttribute('data-obrigado')) OBRIGADO = f.getAttribute('data-obrigado');
   var erro = d.getElementById('formErro'), botao = f.querySelector('button[type="submit"]');
   var tel = f.elements.whatsapp;
 
