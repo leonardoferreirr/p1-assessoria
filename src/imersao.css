@@ -53,6 +53,7 @@
 
 /* os 6 meses: linha que acende conforme a página desce */
 .im-meses .cab{max-width:920px}
+.im-meses h2 strong{display:block}
 .meses{--p:0;position:relative;list-style:none;max-width:1040px;margin:0 auto;padding:0 0 0 78px;display:grid;gap:18px}
 .meses::before,.meses::after{content:'';position:absolute;left:21px;top:62px;bottom:62px;width:2px;border-radius:2px}
 .meses::before{background:rgba(255,255,255,.12)}
@@ -126,8 +127,12 @@
   .im .cab,.im .duvidas h2,.im .final h2{text-align:left;margin-inline:0}
   .im .cab h2,.im .duvidas h2,.im .final h2{text-wrap:balance}
   /* os dois títulos longos em 3 linhas: a primeira frase inteira numa linha, a segunda em duas */
-  .im .im-meses h2{font-size:min(calc((100vw - 40px) * .0772),2.6rem)}
+  .im .im-meses h2{font-size:min(calc((100vw - 40px) * .0772),2.6rem);text-wrap:wrap}
   .im .final h2{font-size:min(calc((100vw - 56px) * .0859),2.6rem);text-wrap:wrap}
+  /* títulos de 3 linhas justificados: cada frase de ponta a ponta, a última linha à esquerda */
+  .im .im-meses h2,.im .final h2{text-align:justify;text-align-last:justify}
+  .im .im-meses h2 strong,.im .final h2 strong{display:block;text-align-last:left}
+  .im .final h2 br{display:none}
   .im .cab .sub{text-align:justify;text-align-last:left}
   .im .troca{gap:6px;padding:22px 0;text-align:left}
   .im .troca .de,.im .troca .por{position:relative;padding-left:22px}
@@ -172,7 +177,6 @@
   .mes-pt{left:-34px;top:28px;width:14px;height:14px;border-color:rgba(255,255,255,.35)}
   .mes-pt svg{display:none}
   .mes-sai{padding:20px 18px 22px;border-radius:18px}
-  .im-meses h2 strong{display:block}
   #muda h2 br{display:none}
   .im-meses .centro-bt .bt{width:100%;max-width:340px}
   .quem2{grid-template-columns:1fr;gap:12px}
