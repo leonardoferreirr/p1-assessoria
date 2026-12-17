@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{{PROGRAMA}} | A imersão de 6 meses da P1 para clínicas de harmonização</title>
-<meta name="description" content="Você fez curso de toxina, de preenchedor, de fios, o problema é que nenhum te ensinou a vender. {{PROGRAMA}} é a imersão de 6 meses da P1 para a dona de clínica de harmonização.">
+<meta name="description" content="Você fez curso de toxina, de preenchedor, de fios. Agora é hora de aprender a vender. {{PROGRAMA}} é a imersão de 6 meses da P1 para a dona de clínica de harmonização.">
 <meta name="theme-color" content="#0E1407">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/assets/logo/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{{PROGRAMA}}: a imersão de 6 meses da P1 para clínicas de harmonização">
-<meta property="og:description" content="Você fez curso de técnica. Nenhum te ensinou a vender. Vagas limitadas.">
+<meta property="og:description" content="Você fez curso de técnica. Agora é hora de aprender a vender. Vagas limitadas.">
 <meta property="og:url" content="https://p1assessoria.vercel.app/lp">
 <meta property="og:image" content="https://p1assessoria.vercel.app/assets/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:locale" content="pt_BR">
-<link rel="preload" as="image" href="/assets/img/marcacao.avif" type="image/avif" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/img/hero.avif" type="image/avif" fetchpriority="high">
 <link rel="preload" as="font" href="/assets/fonts/poppins-300-normal-latin.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="font" href="/assets/fonts/poppins-400-normal-latin.woff2" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add('js')</script>
@@ -27,68 +27,44 @@
 </head>
 <body class="lp im">
 
-<a class="pular" href="#formulario">Pular para o formulário</a>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
 <header class="topo" id="topo">
   <div class="topo-in">
     <span class="logo" role="img" aria-label="P1 Assessoria"><!--LOGO--></span>
-    <a class="bt bt-p bt-sm" href="#formulario">Quero minha vaga<span class="seta" aria-hidden="true"></span></a>
+    <a class="bt bt-p bt-sm" href="{{CONTATO}}" target="_blank" rel="noopener">Quero minha vaga<span class="seta" aria-hidden="true"></span></a>
   </div>
 </header>
 
-<main>
+<main id="conteudo">
 
-<!-- TOPO COM FORMULÁRIO -->
-<section class="lp-hero im-hero" id="inicio">
-  <div class="lp-hero-fundo" aria-hidden="true">
+<!-- TOPO -->
+<section class="hero" id="inicio">
+  <div class="hero-midia" aria-hidden="true">
     <picture>
-      <source srcset="/assets/img/marcacao.avif" type="image/avif">
-      <img src="/assets/img/marcacao.jpg" width="1404" height="936" alt="" fetchpriority="high" decoding="async">
+      <source srcset="/assets/img/hero.avif" type="image/avif">
+      <img src="/assets/img/hero.jpg" width="1536" height="1024" alt="" fetchpriority="high" decoding="async">
     </picture>
+    <svg class="marcas" viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="scan" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stop-color="#5BD15F" stop-opacity="0"/>
+          <stop offset=".85" stop-color="#5BD15F" stop-opacity=".22"/>
+          <stop offset="1" stop-color="#C9F5CB" stop-opacity=".9"/>
+        </linearGradient>
+      </defs>
+      <rect class="scan" x="-80" y="200" width="80" height="620" fill="url(#scan)"/>
+      <!--MARCAS-->
+    </svg>
   </div>
-  <div class="wrap lp-hero-grade">
-    <div class="lp-hero-txt">
-      <h1><span class="h1a">Você fez curso de toxina, de preenchedor, de&nbsp;fios,</span> <span class="h1b">o problema é que <strong>nenhum te ensinou a&nbsp;vender.</strong></span></h1>
-      <p class="lead">{{PROGRAMA}} é a imersão de 6 meses da P1 para a dona de clínica de harmonização. Um tema por mês, começando pelas vendas, com encontro presencial e online todo mês e plantão de dúvidas a cada 15&nbsp;dias.</p>
+  <div class="hero-veu" aria-hidden="true"></div>
+  <div class="hero-txt wrap">
+    <h1><span class="h1a">Você fez curso de toxina, de preenchedor, de&nbsp;fios.</span> <span class="h1b">Agora é hora de <strong>aprender a&nbsp;vender.</strong></span></h1>
+    <p class="lead">{{PROGRAMA}} é a imersão de 6 meses da P1 para a dona de clínica de harmonização. Um tema por mês, começando pelas vendas, com encontro presencial em Uberlândia, encontro online e plantão de dúvidas a cada 15&nbsp;dias.</p>
+    <div class="ctas">
+      <a class="bt bt-p" id="ctaTopo" href="{{CONTATO}}" target="_blank" rel="noopener">Quero minha vaga<span class="seta" aria-hidden="true"></span></a>
+      <a class="bt bt-v" href="#formato">Ver o calendário</a>
     </div>
-
-    <form class="vidro form-card" id="formulario" novalidate>
-      <h2>Garanta a sua vaga</h2>
-      <p class="form-sub">As vagas desta turma são limitadas.</p>
-      <label class="campo">
-        <span class="vh">Seu nome</span>
-        <input name="nome" type="text" autocomplete="name" placeholder="Seu nome" required>
-      </label>
-      <label class="campo">
-        <span class="vh">Seu melhor e-mail</span>
-        <input name="email" type="email" autocomplete="email" inputmode="email" placeholder="Seu melhor e-mail" required>
-      </label>
-      <label class="campo campo-tel">
-        <span class="vh">Seu WhatsApp com DDD</span>
-        <span class="ddi" aria-hidden="true">+55</span>
-        <input name="whatsapp" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="(00) 00000-0000" required>
-      </label>
-      <label class="campo">
-        <span class="vh">Nome da clínica</span>
-        <input name="clinica" type="text" autocomplete="organization" placeholder="Nome da clínica" required>
-      </label>
-      <label class="campo">
-        <span class="rot">Faturamento mensal da clínica</span>
-        <select name="faturamento" required>
-          <option value="" selected disabled>Selecionar</option>
-          <option>Até R$ 30 mil</option>
-          <option>R$ 30 mil a R$ 50 mil</option>
-          <option>R$ 50 mil a R$ 80 mil</option>
-          <option>R$ 80 mil a R$ 100 mil</option>
-          <option>R$ 100 mil a R$ 150 mil</option>
-          <option>R$ 150 mil a R$ 250 mil</option>
-          <option>Acima de R$ 250 mil</option>
-        </select>
-      </label>
-      <p class="form-erro" id="formErro" role="alert"></p>
-      <button class="bt bt-p bt-form" type="submit">Quero minha vaga<span class="seta" aria-hidden="true"></span></button>
-      <p class="form-nota">A P1 te chama no WhatsApp para conversar sobre a sua vaga.</p>
-    </form>
   </div>
 </section>
 
@@ -112,7 +88,7 @@
 </section>
 
 <!-- COMO FUNCIONA -->
-<section class="sec claro painel muda-sec im-formato" id="formato">
+<section class="sec claro painel muda-sec im-formato px" id="formato">
   <div class="muda-fundo" aria-hidden="true">
     <picture>
       <source srcset="/assets/img/mentoria-larga.avif" type="image/avif">
@@ -122,13 +98,53 @@
   <div class="wrap">
     <div class="cab centro rv">
       <h2>Como funciona <strong>a imersão</strong></h2>
+      <p class="sub">Todo mês, um encontro presencial em Uberlândia, no Instituto Orallux, um encontro online e plantão de dúvidas a cada 15&nbsp;dias.</p>
     </div>
-    <ul class="formato">
-      <li class="vidro vidro-claro rv"><b>6 meses</b><span>Um tema por mês, na ordem que a clínica precisa</span></li>
-      <li class="vidro vidro-claro rv"><b>Presencial</b><span>Um encontro por mês, ao vivo com o time da P1</span></li>
-      <li class="vidro vidro-claro rv"><b>Online</b><span>Mais um encontro por mês, sem sair da clínica</span></li>
-      <li class="vidro vidro-claro rv"><b>Plantão</b><span>De dúvidas a cada 15 dias, para você não travar no meio do caminho</span></li>
-    </ul>
+    <div class="agenda vidro vidro-claro rv" role="table" aria-label="Calendário da {{PROGRAMA}}: encontros de cada mês">
+      <div class="ag-col ag-leg" aria-hidden="true">
+        <span class="ag-cab"></span>
+        <span class="ag-tipo t-pres"><i></i><span>Encontro presencial<small>Uberlândia, Instituto Orallux</small></span></span>
+        <span class="ag-tipo t-on"><i></i><span>Encontro online<small>Um por mês, sem sair da clínica</small></span></span>
+        <span class="ag-tipo t-pl"><i></i><span>Plantão de dúvidas<small>A cada 15 dias</small></span></span>
+      </div>
+      <div class="ag-col ag-mes" role="row">
+        <span class="ag-cab" role="rowheader"><b>Mês 1</b> Vendas</span>
+        <span class="ev ev-pres" role="cell"><span>Presencial</span></span>
+        <span class="ev ev-on" role="cell"><span>Online</span></span>
+        <span class="ev ev-pl" role="cell"><span>2 plantões</span></span>
+      </div>
+      <div class="ag-col ag-mes" role="row">
+        <span class="ag-cab" role="rowheader"><b>Mês 2</b> Base de pacientes</span>
+        <span class="ev ev-pres" role="cell"><span>Presencial</span></span>
+        <span class="ev ev-on" role="cell"><span>Online</span></span>
+        <span class="ev ev-pl" role="cell"><span>2 plantões</span></span>
+      </div>
+      <div class="ag-col ag-mes" role="row">
+        <span class="ag-cab" role="rowheader"><b>Mês 3</b> Financeiro e preço</span>
+        <span class="ev ev-pres" role="cell"><span>Presencial</span></span>
+        <span class="ev ev-on" role="cell"><span>Online</span></span>
+        <span class="ev ev-pl" role="cell"><span>2 plantões</span></span>
+      </div>
+      <div class="ag-col ag-mes" role="row">
+        <span class="ag-cab" role="rowheader"><b>Mês 4</b> Posicionamento</span>
+        <span class="ev ev-pres" role="cell"><span>Presencial</span></span>
+        <span class="ev ev-on" role="cell"><span>Online</span></span>
+        <span class="ev ev-pl" role="cell"><span>2 plantões</span></span>
+      </div>
+      <div class="ag-col ag-mes" role="row">
+        <span class="ag-cab" role="rowheader"><b>Mês 5</b> Anúncios e CRM</span>
+        <span class="ev ev-pres" role="cell"><span>Presencial</span></span>
+        <span class="ev ev-on" role="cell"><span>Online</span></span>
+        <span class="ev ev-pl" role="cell"><span>2 plantões</span></span>
+      </div>
+      <div class="ag-col ag-mes" role="row">
+        <span class="ag-cab" role="rowheader"><b>Mês 6</b> Gestão e equipe</span>
+        <span class="ev ev-pres" role="cell"><span>Presencial</span></span>
+        <span class="ev ev-on" role="cell"><span>Online</span></span>
+        <span class="ev ev-pl" role="cell"><span>2 plantões</span></span>
+      </div>
+    </div>
+    <p class="ag-nota rv">Quer saber as datas desta turma? <a href="{{CONTATO}}" target="_blank" rel="noopener">Fale com a P1</a>.</p>
   </div>
 </section>
 
@@ -242,12 +258,12 @@
         </div>
       </li>
     </ol>
-    <div class="centro-bt rv"><a class="bt bt-p" href="#formulario">Quero minha vaga<span class="seta" aria-hidden="true"></span></a></div>
+    <div class="centro-bt rv"><a class="bt bt-p" href="{{CONTATO}}" target="_blank" rel="noopener">Quero minha vaga<span class="seta" aria-hidden="true"></span></a></div>
   </div>
 </section>
 
 <!-- PARA QUEM É -->
-<section class="sec claro painel muda-sec im-quem" id="para-quem">
+<section class="sec claro painel muda-sec im-quem px" id="para-quem">
   <div class="muda-fundo" aria-hidden="true">
     <picture>
       <source srcset="/assets/img/sala.avif" type="image/avif">
@@ -286,10 +302,10 @@
     <h2 class="centro linha rv">Dúvidas que <strong>sempre aparecem.</strong></h2>
     <div class="sanfona rv">
       <details><summary>Quanto tempo dura a {{PROGRAMA}}?</summary><p>Seis meses. Cada mês tem um tema, nesta ordem: vendas, base de pacientes, financeiro e preço, posicionamento e Instagram, anúncios e, por último, gestão e equipe.</p></details>
-      <details><summary>Como são os encontros?</summary><p>Todo mês tem um encontro presencial e um online. Além deles, a cada 15 dias tem plantão de dúvidas, para você não travar enquanto coloca em prática.</p></details>
+      <details><summary>Como são os encontros?</summary><p>Todo mês tem um encontro presencial, em Uberlândia, no Instituto Orallux, e um encontro online. Além deles, a cada 15 dias tem plantão de dúvidas, para você não travar enquanto coloca em prática.</p></details>
       <details><summary>Vou precisar investir em anúncio durante a imersão?</summary><p>Só a partir do mês 5, e com a verba definida pelo quanto a sua clínica pode pagar por cada paciente, conta que você aprende a fazer no mês 3.</p></details>
       <details><summary>Por que as vagas são limitadas?</summary><p>Porque tem encontro presencial todo mês e plantão de dúvidas a cada 15 dias. Para acompanhar cada clínica de perto, a turma precisa ser pequena.</p></details>
-      <details><summary>Qual é o investimento?</summary><p>O valor é apresentado na conversa com o time da P1, depois que a gente entende o momento da sua clínica. Preencha o formulário para receber o contato.</p></details>
+      <details><summary>Qual é o investimento?</summary><p>O valor é apresentado na conversa com o time da P1, depois que a gente entende o momento da sua clínica. É só tocar em Quero minha vaga para falar com o time.</p></details>
     </div>
   </div>
 </section>
@@ -299,8 +315,8 @@
   <div class="final-marca" aria-hidden="true"><!--MARCA--></div>
   <div class="wrap final-in rv">
     <h2>A técnica você já&nbsp;tem. <br><strong>Agora a clínica aprende a vender.</strong></h2>
-    <p class="linha">As vagas da {{PROGRAMA}} são limitadas. Preencha o formulário e a P1 te chama no WhatsApp.</p>
-    <a class="bt bt-preto" href="#formulario">Quero minha vaga<span class="seta" aria-hidden="true"></span></a>
+    <p class="linha">As vagas da {{PROGRAMA}} são limitadas. Fale com a P1 e garanta a sua.</p>
+    <a class="bt bt-preto" href="{{CONTATO}}" target="_blank" rel="noopener">Quero minha vaga<span class="seta" aria-hidden="true"></span></a>
   </div>
 </section>
 
@@ -314,7 +330,7 @@
   </div>
 </footer>
 
-<div class="barra-cta" id="barraCta"><a class="bt bt-p" href="#formulario">Quero minha vaga<span class="seta" aria-hidden="true"></span></a></div>
+<div class="barra-cta" id="barraCta"><a class="bt bt-p" href="{{CONTATO}}" target="_blank" rel="noopener">Quero minha vaga<span class="seta" aria-hidden="true"></span></a></div>
 
 <script src="/assets/lp.js" defer></script>
 </body>

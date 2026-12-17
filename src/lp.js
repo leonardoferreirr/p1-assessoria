@@ -37,6 +37,29 @@
     }, { threshold: 0.3 }).observe(d.querySelector('.roteiro'));
   }
 
+  /* topo com as marcações do rosto (mesmo do site): pausa o pulso fora da tela e os pontos crescem perto do cursor */
+  var hero = d.querySelector('.hero'), marcas = d.querySelector('.marcas');
+  if (hero && temIO) new IntersectionObserver(function (es) { hero.classList.toggle('fora', !es[0].isIntersecting); }).observe(hero);
+  if (hero && marcas && !reduz && w.matchMedia('(hover: hover)').matches) {
+    var pts = [].slice.call(marcas.querySelectorAll('.d')), pos = null, mx = 0, my = 0, hRaf = 0;
+    var medir = function () {
+      pos = pts.map(function (c) { var r = c.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2 + w.scrollY]; });
+    };
+    var aplicar = function () {
+      hRaf = 0; if (!pos) medir();
+      for (var i = 0; i < pts.length; i++) {
+        var dist = Math.hypot(pos[i][0] - mx, pos[i][1] - my);
+        var s = dist < 170 ? 1 + (1 - dist / 170) * 1.7 : 1;
+        s = Math.round(s * 20) / 20;
+        if (pts[i]._s !== s) { pts[i]._s = s; pts[i].style.transform = s === 1 ? '' : 'scale(' + s + ')'; }
+      }
+    };
+    hero.addEventListener('pointermove', function (e) { mx = e.clientX; my = e.clientY + w.scrollY; if (!hRaf) hRaf = requestAnimationFrame(aplicar); }, { passive: true });
+    hero.addEventListener('pointerleave', function () { pts.forEach(function (c) { c._s = 1; c.style.transform = ''; }); });
+    w.addEventListener('resize', function () { pos = null; });
+    d.querySelector('.hero-midia').addEventListener('animationend', function () { pos = null; });
+  }
+
   /* troca (hoje x depois): risca o "hoje" quando a linha entra na tela */
   var trocas = d.querySelectorAll('.troca');
   if (trocas.length && temIO && !reduz) {
@@ -55,7 +78,9 @@
       var r = meses.getBoundingClientRect(), alvo = w.innerHeight * 0.62, ini = 62;
       var p = Math.min(1, Math.max(0, (alvo - r.top - ini) / Math.max(1, r.height - ini * 2)));
       meses.style.setProperty('--p', p.toFixed(4));
-      mesItens.forEach(function (li) { li.classList.toggle('on', li.getBoundingClientRect().top + ini <= alvo); });
+      var atual = null;
+      mesItens.forEach(function (li) { var on = li.getBoundingClientRect().top + ini <= alvo; li.classList.toggle('on', on); if (on) atual = li; });
+      mesItens.forEach(function (li) { li.classList.toggle('agora', li === atual); });
     };
     var pedeLinha = function () { if (vendoM && !rafM) rafM = requestAnimationFrame(linha); };
     if (temIO) new IntersectionObserver(function (es) { vendoM = es[0].isIntersecting; pedeLinha(); }).observe(meses);
@@ -64,8 +89,50 @@
     linha();
   }
 
-  /* botão fixo (celular): aparece depois que o formulário do topo sai da tela, rolando para baixo */
-  var barra = d.getElementById('barraCta'), formTopo = d.getElementById('formulario');
+  /* títulos entram palavra por palavra */
+  if (!reduz) {
+    d.querySelectorAll('.im .cab h2, .im .final h2, .im .duvidas h2').forEach(function (h) {
+      var i = 0;
+      (function partir(no) {
+        [].slice.call(no.childNodes).forEach(function (n) {
+          if (n.nodeType === 3) {
+            var frag = d.createDocumentFragment();
+            n.nodeValue.split(/([ \t\n\r]+)/).forEach(function (p) {
+              if (!p) return;
+              if (/^[ \t\n\r]+$/.test(p)) { frag.appendChild(d.createTextNode(p)); return; }
+              var fora = d.createElement('span'), dentro = d.createElement('span');
+              fora.className = 'w'; dentro.textContent = p; dentro.style.setProperty('--i', i++);
+              fora.appendChild(dentro); frag.appendChild(fora);
+            });
+            n.parentNode.replaceChild(frag, n);
+          } else if (n.nodeType === 1 && n.tagName !== 'BR') partir(n);
+        });
+      })(h);
+      h.classList.add('pal');
+    });
+  }
+
+  /* fotos de fundo andam um pouco mais devagar que a página (só com mouse, para não pesar no celular) */
+  var pxs = [].slice.call(d.querySelectorAll('.px'));
+  if (pxs.length && temIO && !reduz && w.matchMedia('(pointer: fine)').matches) {
+    var rafP = 0;
+    var moveP = function () {
+      rafP = 0; var vh = w.innerHeight;
+      pxs.forEach(function (sec) {
+        if (!sec._v) return;
+        var r = sec.getBoundingClientRect(), p = (r.top + r.height / 2 - vh / 2) / (vh + r.height);
+        sec.style.setProperty('--py', (p * r.height * -0.12).toFixed(1) + 'px');
+      });
+    };
+    var pedeP = function () { if (!rafP) rafP = requestAnimationFrame(moveP); };
+    var ioP = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target._v = e.isIntersecting; }); pedeP(); });
+    pxs.forEach(function (sec) { sec.classList.add('px-on'); ioP.observe(sec); });
+    w.addEventListener('scroll', pedeP, { passive: true });
+    w.addEventListener('resize', pedeP);
+  }
+
+  /* botão fixo (celular): aparece depois que o formulário (ou o botão) do topo sai da tela, rolando para baixo */
+  var barra = d.getElementById('barraCta'), formTopo = d.getElementById('formulario') || d.getElementById('ctaTopo');
   if (barra && formTopo && temIO) {
     new IntersectionObserver(function (es) {
       barra.classList.toggle('on', !es[0].isIntersecting && es[0].boundingClientRect.top < 0);

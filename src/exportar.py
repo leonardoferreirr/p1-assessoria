@@ -90,28 +90,23 @@ LEIA_LP = """P1 Assessoria · landing page da imersão Simetria
 
 O QUE TEM AQUI
 - index.html: a página de vendas da imersão.
-- obrigado.html: a página que abre depois que a pessoa envia o formulário. É nela que entra o pixel ou a tag de conversão dos anúncios.
-- assets: imagens, fontes e o código do formulário.
+- assets: imagens, fontes, logo e o código das animações.
 
 COMO PUBLICAR
 Pode ir na raiz de um domínio (lp.seudominio.com.br) ou numa pasta (seudominio.com.br/lp).
-Envie o index.html, o obrigado.html e a pasta assets, sempre juntos, na mesma pasta.
+Envie o index.html e a pasta assets, juntos, na mesma pasta.
 Este LEIA-ME não precisa ir para o servidor.
 A página está escondida do Google de propósito, porque é para tráfego pago.
 
-IMPORTANTE: O FORMULÁRIO AINDA NÃO SALVA OS CONTATOS
-Hoje ele confere os campos e leva para a página de obrigado, mas os dados não vão para lugar nenhum.
-Antes de rodar anúncio, ligue o formulário na ferramenta que vai receber os contatos (CRM, planilha, Make, Zapier, n8n):
-1. Crie na ferramenta um endereço que recebe dados (webhook).
-2. Abra assets/lp.js e coloque esse endereço entre as aspas da linha
-     var ENVIO = '';
-3. Faça um envio de teste pela página e confira se o contato chegou.
-Os campos enviados são: nome, email, whatsapp (com +55), clinica, faturamento, pagina (de qual página veio o contato), enviado_em
-e, quando a pessoa vem de anúncio: utm_source, utm_medium, utm_campaign, utm_content, utm_term, fbclid e gclid.
+BOTÕES "QUERO MINHA VAGA"
+A página não tem formulário: todos os botões levam para o contato da P1.
+Hoje o contato é o direct do Instagram: https://ig.me/m/grupo.p1
+Para trocar pelo WhatsApp, abra o index.html, procure por https://ig.me/m/grupo.p1
+e troque todas as ocorrências por https://wa.me/55DDDNUMERO (só números).
 
 PIXEL E TAGS
-O código do pixel do Meta ou do Google Tag Manager vai dentro do <head> do index.html e do obrigado.html.
-A conversão (Lead) deve ser marcada no obrigado.html.
+O código do pixel do Meta ou do Google Tag Manager vai dentro do <head> do index.html.
+Como não há formulário, a conversão é o clique em "Quero minha vaga".
 
 Prévia online: https://p1assessoria.vercel.app/lp
 """
@@ -123,8 +118,7 @@ if not SO_LP:
 
 # landing
 lp_html = relativo(ler(os.path.join(R, 'lp/index.html')))
-ok_html = relativo(ler(os.path.join(R, 'lp/obrigado/index.html')))
-pasta_lp, usados_lp = montar('lp', [('index.html', lp_html), ('obrigado.html', ok_html)], ['assets/img/og.jpg'], LEIA_LP)
+pasta_lp, usados_lp = montar('lp', [('index.html', lp_html)], ['assets/img/og.jpg'], LEIA_LP)
 js = ler(os.path.join(pasta_lp, 'assets/lp.js'))
 assert "var OBRIGADO = '/lp/obrigado/';" in js
 open(os.path.join(pasta_lp, 'assets/lp.js'), 'w', encoding='utf-8').write(js.replace("var OBRIGADO = '/lp/obrigado/';", "var OBRIGADO = 'obrigado.html';"))
