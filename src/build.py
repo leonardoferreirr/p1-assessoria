@@ -45,12 +45,13 @@ print('index.html', len(html.encode()), 'bytes; css', len(css))
 
 # landing /lp e página de obrigado
 PROGRAMA = 'Simetria'  # nome da imersão: trocar aqui troca na /lp e no obrigado
-# WhatsApp da P1 para os botões da /lp: só números, com 55 e DDD (ex.: '5534900000000').
-# Enquanto estiver vazio, os botões levam para o direct do Instagram da P1, como no site.
-WHATSAPP = ''
-MENSAGEM = f'Olá! Vim pela página da {PROGRAMA} e quero saber sobre a minha vaga.'
+# botões "Quero minha vaga" da /lp vão direto para o checkout (desde 17/12)
+CHECKOUT = 'https://pay.sinnu.com.br/IqFEgmXU'
+# WhatsApp da P1 só para suporte: só números, com 55 e DDD
+WHATSAPP = '5534998947475'
+MENSAGEM = f'Olá! Estou na página da {PROGRAMA} e tenho uma dúvida.'
 from urllib.parse import quote
-CONTATO = f'https://wa.me/{WHATSAPP}?text={quote(MENSAGEM)}' if WHATSAPP else 'https://ig.me/m/grupo.p1'
+SUPORTE = f'https://wa.me/{WHATSAPP}?text={quote(MENSAGEM)}'
 
 def paginas(css_pag, pares, trocas=()):
     for src, out in pares:
@@ -70,5 +71,5 @@ def paginas(css_pag, pares, trocas=()):
 # lp.src.html e obrigado.src.html são a landing antiga do diagnóstico, guardadas só como referência.
 css_im = mini(base_css + '\n' + ler(os.path.join(S, 'lp.css')) + '\n' + ler(os.path.join(S, 'imersao.css')))
 paginas(css_im, (('imersao.src.html', 'lp/index.html'), ('imersao-obrigado.src.html', 'lp/obrigado/index.html')),
-        (('{{PROGRAMA}}', PROGRAMA), ('{{CONTATO}}', CONTATO), ('<!--MARCAS-->', svg_marcas)))
+        (('{{PROGRAMA}}', PROGRAMA), ('{{CHECKOUT}}', CHECKOUT), ('{{SUPORTE}}', SUPORTE), ('<!--MARCAS-->', svg_marcas)))
 shutil.copy(os.path.join(S, 'lp.js'), os.path.join(R, 'assets/lp.js'))

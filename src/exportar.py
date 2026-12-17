@@ -99,14 +99,17 @@ Este LEIA-ME não precisa ir para o servidor.
 A página está escondida do Google de propósito, porque é para tráfego pago.
 
 BOTÕES "QUERO MINHA VAGA"
-A página não tem formulário: todos os botões levam para o contato da P1.
-Hoje o contato é o direct do Instagram: https://ig.me/m/grupo.p1
-Para trocar pelo WhatsApp, abra o index.html, procure por https://ig.me/m/grupo.p1
-e troque todas as ocorrências por https://wa.me/55DDDNUMERO (só números).
+Todos os botões levam direto para o checkout: https://pay.sinnu.com.br/IqFEgmXU
+Para trocar o checkout, abra o index.html, procure por esse link e troque todas as ocorrências.
+
+SUPORTE
+O botão "Suporte" no canto da tela e o link no fim das dúvidas abrem o WhatsApp
+da P1 (34) 99894-7475 com uma mensagem pronta. Para trocar o número, procure por
+wa.me/5534998947475 no index.html.
 
 PIXEL E TAGS
 O código do pixel do Meta ou do Google Tag Manager vai dentro do <head> do index.html.
-Como não há formulário, a conversão é o clique em "Quero minha vaga".
+A compra é registrada no checkout; na página, a conversão é o clique em "Quero minha vaga".
 
 Prévia online: https://p1assessoria.vercel.app/lp
 """
