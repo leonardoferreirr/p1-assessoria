@@ -106,6 +106,23 @@
 .sanfona details::details-content{block-size:0;overflow:hidden;transition:block-size .55s var(--e),content-visibility .55s allow-discrete}
 .sanfona details[open]::details-content{block-size:auto}
 
+/* investimento */
+.im-preco .cab{margin-bottom:clamp(36px,4vw,56px)}
+.preco-card{position:relative;max-width:520px;margin:0 auto;padding:clamp(28px,3.4vw,44px);border-radius:30px;background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.12);box-shadow:0 50px 100px -55px rgba(50,173,54,.6),inset 0 1px 0 rgba(255,255,255,.08);overflow:hidden}
+.preco-card::before{content:'';position:absolute;left:12%;right:12%;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--verde-claro),transparent)}
+.pc-turma{margin:0 0 20px;font-size:.92rem;color:rgba(255,255,255,.62)}
+.pc-valor{margin:0;display:flex;align-items:flex-start;gap:10px;font-size:clamp(3.6rem,6.4vw,5rem);font-weight:600;line-height:1;letter-spacing:-.045em;color:#fff}
+.pc-rs{margin-top:.3em;font-size:.3em;font-weight:500;letter-spacing:0;color:rgba(255,255,255,.66)}
+.pc-parc{margin:14px 0 28px;font-size:1.1rem;color:rgba(255,255,255,.74)}
+.pc-parc strong{font-weight:600;color:var(--verde-claro)}
+.pc-bt{width:100%;justify-content:center}
+.pc-inclui{list-style:none;margin:30px 0 0;padding:26px 0 0;border-top:1px solid rgba(255,255,255,.1)}
+.pc-inclui li{position:relative;padding-left:32px;font-size:.97rem;line-height:1.45;color:rgba(255,255,255,.86)}
+.pc-inclui li+li{margin-top:13px}
+.pc-inclui li::before{content:'';position:absolute;left:0;top:.08em;width:21px;height:21px;border-radius:50%;background:rgba(91,209,95,.16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.3l2.6 2.5L12 5.4' fill='none' stroke='%235BD15F' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px no-repeat}
+.pc-nota{margin:24px 0 0;font-size:.86rem;line-height:1.5;color:rgba(255,255,255,.55)}
+.pc-nota a{color:var(--verde-claro);text-underline-offset:3px}
+
 /* para quem é */
 .quem2{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:1040px;margin:0 auto}
 .q-sim,.q-nao{padding:clamp(28px,3.2vw,44px);border-radius:28px}
@@ -205,6 +222,8 @@
   .suporte svg{width:25px;height:25px}
   .barra-cta.on~.suporte{transform:none;visibility:visible;transition:transform .45s var(--e)}
   .im .faq-nota{text-align:left}
+  .preco-card{padding:28px 22px 24px;border-radius:24px}
+  .pc-valor{font-size:3.7rem}
   .im .rodape{padding-bottom:calc(40px + 72px + env(safe-area-inset-bottom))}
 }
 
