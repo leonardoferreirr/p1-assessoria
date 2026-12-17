@@ -111,7 +111,7 @@
   .im .cab h2,.im .duvidas h2,.im .final h2{text-wrap:balance}
   /* os dois títulos longos em 3 linhas: a primeira frase inteira numa linha, a segunda em duas */
   .im .im-meses h2{font-size:min(calc((100vw - 40px) * .0772),2.6rem)}
-  .im .final h2{font-size:min(calc((100vw - 56px) * .0945),2.6rem)}
+  .im .final h2{font-size:min(calc((100vw - 56px) * .0859),2.6rem);text-wrap:wrap}
   .im .cab .sub{text-align:justify;text-align-last:left}
   .im .troca{gap:6px;padding:22px 0;text-align:left}
   .im .troca .de,.im .troca .por{position:relative;padding-left:22px}
