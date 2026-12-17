@@ -1,0 +1,8 @@
+{
+  "redirects": [
+    { "source": "/imersao", "destination": "/lp", "permanent": false },
+    { "source": "/imersao/", "destination": "/lp", "permanent": false },
+    { "source": "/imersao/obrigado", "destination": "/lp/obrigado/", "permanent": false },
+    { "source": "/imersao/obrigado/", "destination": "/lp/obrigado/", "permanent": false }
+  ]
+}

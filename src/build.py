@@ -43,8 +43,8 @@ fav = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="405 480 1350 1200"><pat
 open(os.path.join(R, 'assets/logo/favicon.svg'), 'w').write(fav)
 print('index.html', len(html.encode()), 'bytes; css', len(css))
 
-# landing /lp, imersão /imersao e páginas de obrigado
-PROGRAMA = 'Simetria'  # nome da imersão: trocar aqui troca em todas as páginas da /imersao
+# landing /lp e página de obrigado
+PROGRAMA = 'Simetria'  # nome da imersão: trocar aqui troca na /lp e no obrigado
 
 def paginas(css_pag, pares, trocas=()):
     for src, out in pares:
@@ -60,9 +60,9 @@ def paginas(css_pag, pares, trocas=()):
         open(os.path.join(R, out), 'w', encoding='utf-8').write(h)
         print(out, len(h.encode()), 'bytes')
 
-css_lp = mini(base_css + '\n' + ler(os.path.join(S, 'lp.css')))
-paginas(css_lp, (('lp.src.html', 'lp/index.html'), ('obrigado.src.html', 'lp/obrigado/index.html')))
+# desde 17/12 a /lp é a página de vendas da imersão; a /imersao redireciona para cá (vercel.json).
+# lp.src.html e obrigado.src.html são a landing antiga do diagnóstico, guardadas só como referência.
 css_im = mini(base_css + '\n' + ler(os.path.join(S, 'lp.css')) + '\n' + ler(os.path.join(S, 'imersao.css')))
-paginas(css_im, (('imersao.src.html', 'imersao/index.html'), ('imersao-obrigado.src.html', 'imersao/obrigado/index.html')),
+paginas(css_im, (('imersao.src.html', 'lp/index.html'), ('imersao-obrigado.src.html', 'lp/obrigado/index.html')),
         (('{{PROGRAMA}}', PROGRAMA),))
 shutil.copy(os.path.join(S, 'lp.js'), os.path.join(R, 'assets/lp.js'))
